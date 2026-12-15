@@ -82,6 +82,9 @@ def check_gate(data):
 
 
 def main(argv):
+    if len(argv) > 2:
+        print("usage: python3 main.py [output-path]", file=sys.stderr)
+        return 2
     here = os.path.dirname(os.path.abspath(__file__))
     source = os.path.join(here, "entry.jpg")
     target = argv[1] if len(argv) > 1 else "/output/entry.png"
